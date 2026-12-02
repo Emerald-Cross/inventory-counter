@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172b4d"><title>Inventory Counter · Shelf Directory</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#18243b;background:#f4f6fa}*{box-sizing:border-box}body{margin:0}main{max-width:950px;margin:auto;padding:24px 16px 70px}header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:32px}.brand{font-size:14px;font-weight:750;letter-spacing:.1em;color:#355c9a;text-transform:uppercase}h1{font-size:clamp(29px,5vw,42px);margin:10px 0 6px;letter-spacing:-.04em}p{color:#667085;line-height:1.5}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:25px 0}.card{display:block;text-decoration:none;color:inherit;background:white;border:1px solid #e0e6ef;border-radius:18px;overflow:hidden;box-shadow:0 4px 20px #1d355709}.card:focus-visible{outline:3px solid #2559cb}.thumb{height:180px;background:#dfe5ee;overflow:hidden;position:relative}.thumb img{width:100%;height:100%;object-fit:cover}.tag{position:absolute;left:12px;top:12px;background:#ffffffeb;color:#213451;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:750}.content{padding:18px}.content h2{margin:0;font-size:21px}.content p{margin:6px 0 15px;font-size:14px}.go{color:#2559cb;font-weight:700}.empty{border:2px dashed #c5d0e1;background:#fafcff;border-radius:18px;padding:25px}.empty h2{margin-top:0}.instructions{background:white;padding:20px;border-radius:16px;border:1px solid #e0e6ef;margin-top:26px}.instructions h2{font-size:19px;margin-top:0}footer{margin-top:30px;font-size:13px;color:#667085}
+</style></head><body><main>
+<header><div class="brand">Inventory Counter</div><div aria-label="Shelf directory">Shelf directory</div></header>
+<h1>Your shelves, in one place.</h1><p>Select a shelf to open its photo-based inventory counter. Each shelf keeps its own counts on this device.</p>
+<div class="cards">
+<a class="card" href="./shelf_03B3_inventory_counter.html" aria-label="Open shelf 03B3 counter">
+<div class="thumb"><img id="shelf-preview" alt="Black storage bins on shelf 03B3"><span class="tag">12 bins</span></div>
+<div class="content"><h2>Shelf 03B3</h2><p>Network components · Black parts bins</p><span class="go">Open counter →</span></div></a>
+<div class="empty"><h2>Next shelf</h2><p>Ready for another shelf photo? Upload it in ChatGPT and ask to add it to this inventory website.</p><p>New shelves will appear here with their own counters and separate saved quantities.</p></div>
+</div>
+<div class="instructions"><h2>How to count</h2><p>Open a shelf, tap a bin marker, then use +, −, or type a quantity. Green markers indicate counted bins, including bins recorded as zero. Export CSV when you finish.</p><p><strong>Storage:</strong> Counts are saved in your browser on this device. They do not sync across phones or computers. Export CSV regularly as a backup. Clearing website data can erase locally saved counts.</p></div>
+<footer>Inventory Counter · Static GitHub Pages site</footer></main>
+<script>
+// Reuse the photo already embedded in the existing counter; no second copy to maintain.
+// If browser security or connectivity prevents loading it, the card remains usable.
+fetch('./shelf_03B3_inventory_counter.html').then(r=>{if(!r.ok)throw Error();return r.text()}).then(html=>{const m=html.match(/<img[^>]*src=["'](data:image\/[^"']+)["']/i);if(m)document.getElementById('shelf-preview').src=m[1]}).catch(()=>{});
+</script></body></html>
